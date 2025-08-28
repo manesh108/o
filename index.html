@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Love Note 💌</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: "Segoe UI", cursive, sans-serif;
+      text-align: center;
+      padding: 50px;
+      color: #fff;
+      overflow: hidden;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    .envelope {
+      width: 200px;
+      height: 150px;
+      background: #ff6f91;
+      margin: 50px auto;
+      position: relative;
+      cursor: pointer;
+      border-radius: 5px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+      z-index: 2;
+    }
+    .envelope:hover {
+      transform: scale(1.05);
+    }
+    .flap {
+      width: 0;
+      height: 0;
+      border-left: 100px solid transparent;
+      border-right: 100px solid transparent;
+      border-bottom: 75px solid #ff8fab;
+      position: absolute;
+      top: -75px;
+      left: 0;
+    }
+    .note {
+      display: none;
+      margin-top: 30px;
+      font-size: 1.5em;
+      background: rgba(255,255,255,0.2);
+      padding: 20px;
+      border-radius: 10px;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* Floating Hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 2em;
+      color: #ff4d6d;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(1); opacity: 0.9; }
+      to { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>💌 I have something for you...</h1>
+  
+  <div class="envelope" onclick="openNote()">
+    <div class="flap"></div>
+  </div>
+
+  <div class="note" id="note">
+    <p>My Love,</p>
+    <p>You are the reason behind my happiest days,  
+       my comfort on the hard ones,  
+       and my forever person. We are not talking alot nowadays 
+       but know that you will forever be in my heart and i miss you❤️</p>
+    <p>— Yours Always, Manu</p>
+  </div>
+
+  <script>
+    function openNote() {
+      document.getElementById("note").style.display = "block";
+
+      // Generate floating hearts
+      setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }, 400);
+    }
+  </script>
+</body>
+</html>
